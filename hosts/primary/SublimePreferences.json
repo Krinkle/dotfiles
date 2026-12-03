@@ -37,7 +37,6 @@
 		".nyc_output",
 		".sass-cache",
 		".svn",
-		".tox",
 		"CVS",
 		"coverage",
 		"doc/html",
@@ -46,7 +45,7 @@
 		"docs/html",
 		"docs/js",
 		"docs/latex",
-		"node_modules"
+		"node_modules",
 	],
 	"ignored_packages":
 	[

@@ -117,7 +117,19 @@ for (var el of $0.parentNode.children) {
 ## kafkacat, kcat
 
 ```
-$ kafkacat -C -b kafka-jumbo1013.eqiad.wmnet:9092 -o -10000000 -e -t webrequest_frontend_text
+# Tail the open stream
+kcat -C -b kafka-jumbo1013.eqiad.wmnet:9092 -o -10 -t webrequest_frontend_text 2>/dev/null | fgrep "/wiki/Banana" | head
+
+# Analyze last 10M requests and exit
+kcat -C -b kafka-jumbo1013.eqiad.wmnet:9092 -o -10000000 -e -t webrequest_frontend_text | fgrep ...
+```
+
+```
+# Tail the open stream
+kcat -q -C -b kafka-logging1004.eqiad.wmnet:9092 -o -1000 -t mediawiki.httpd.accesslog | fgrep "\/w\/load.php" | head
+
+# Query from and to a given timestamp
+kcat -C -b kafka-logging1004.eqiad.wmnet:9092 -o "s@$(date -u -d '2026-11-04T09:30:00Z' +%s%3N)" -o "e@$(date -u -d '2026-11-04T09:45:00Z' +%s%3N)" -e -t mediawiki.httpd.accesslog | fgrep --line-buffered -i "/wiki/Banana" | head
 ```
 
 ```
@@ -330,6 +342,12 @@ $ spark3-sql --master yarn --executor-memory 8G --executor-cores 4 --driver-memo
 
 
 ```
+SELECT * FROM wmf.webrequest WHERE year=2026 AND month=11 AND day=14 AND hour=13 AND webrequest_source='text' AND uri_host='en.wikipedia.org' AND uri_path='/wiki/Banana' LIMIT 1;
+
+SELECT * FROM wmf.pageview_actor WHERE year=2026 AND month=11 AND day=14 AND hour=13 AND webrequest_source='text' AND uri_host='en.wikipedia.org' AND uri_path='/wiki/Banana' LIMIT 1;
+
+SELECT uri_host, COUNT(*) _reqs FROM wmf.pageview_actor WHERE year=2026 AND month=10 AND day=18 AND hour=13 AND uri_host='en.wikipedia.org' AND uri_path='/wiki/Banana' GROUP BY uri_host;
+
 SELECT access_method,uri_host,uri_path,uri_query,referer FROM wmf.pageview_actor WHERE year=2025 AND month=9 AND day=9 and hour=23 AND uri_host LIKE 'en.%' LIMIT 10;
 
 SELECT COUNT(*),access_method,http_status,is_pageview,is_redirect_to_pageview FROM wmf.pageview_actor WHERE year=2025 AND month=9 AND day=22 and hour=13 AND uri_host='it.wikipedia.org' AND (is_pageview OR is_redirect_to_pageview) GROUP BY access_method,http_status,is_pageview,is_redirect_to_pageview;

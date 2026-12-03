@@ -185,6 +185,7 @@ Advanced Preferences (`about:config`):
 * (disabled) `browser.urlbar.trimURLs`  _This shipped in 2025 but is buggy and causes copy to clipboard to fail seemingly at random with a missing protocol ([credit to Alice](https://mk.nyaa.place/notes/aabif6f9q5jm03g5))._
 * (disabled) `browser.ml.linkPreview.enabled` _This shipped in 2025 but is useless and clutters the right-click context menu._
 * (disabled) `browser.tabs.splitView.enabled` _This shipped in 2026 and adds "Open Link in Split View" to the right-click context menu._
+* (disabled) `browser.urlbar.share-button.enabled` _ This shipped in 2026 and adds a "Share" icon to the address bar._
 
 Toolbar:
 

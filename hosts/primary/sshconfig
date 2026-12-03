@@ -27,15 +27,22 @@ Host *.wikimedia.org,*.wmnet
     KbdInteractiveAuthentication no
     PasswordAuthentication no
     User krinkle
-    # Generate using operations/debs/wmf-sre-laptop.git:/scripts/wmf-update-known-hosts-production
+    # Generate using ./scripts/wmf-update-known-hosts-production from https://gerrit.wikimedia.org/g/operations/debs/wmf-laptop/
     UserKnownHostsFile ~/.ssh/known_hosts.d/wmf-prod
+    # https://phabricator.wikimedia.org/T407844
+    WarnWeakCrypto=no-pq-kex
+
 
 Host *.wmnet *.wikimedia.org !gerrit.wikimedia.org !bast*.wikimedia.org !gitlab.wikimedia.org !gitlab-ssh.wikimedia.org
     ProxyJump bast1004.wikimedia.org
-    IdentityFile ~/.ssh/id_rsa_wm
+    IdentityFile ~/.ssh/id_edsk_wm
 
 Host bast*.wikimedia.org
-    IdentityFile ~/.ssh/id_rsa_wm
+    IdentityFile ~/.ssh/id_edsk_wm
+    # https://wikitech.wikimedia.org/wiki/Hardware-backed_SSH_keys#Troubleshooting
+    ControlMaster auto
+    ControlPath ~/.ssh/control-%C
+    ControlPersist 10m
 
 ## Wikimedia Gerrit
 
@@ -43,6 +50,8 @@ Host gerrit.wikimedia.org
     Port 29418
     User krinkle
     IdentityFile ~/.ssh/id_rsa_grr
+    # https://phabricator.wikimedia.org/T407844
+    WarnWeakCrypto=no-pq-kex
 
 ## Wikimedia GitLab
 

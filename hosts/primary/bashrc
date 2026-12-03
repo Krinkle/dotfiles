@@ -5,6 +5,18 @@
 
 source ~/.krinkle.dotfiles/hosts/primary/index.bash
 
-# Local settings
 export KDF_PS1_HOST_NAME="KrinkleMac"
 export KDF_PS1_HOST_COLOR="$CLR_MAGENTA"
+
+# OpenSSH from Homebrew install ssh-agent but does not start it
+# Without this SSH_AUTH_SOCK will point to the default macOS ssh-agent
+# https://wikitech.wikimedia.org/wiki/Hardware-backed_SSH_keys
+export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
+ssh-add -l >/dev/null 2>&1
+if [ $? -eq 2 ]; then
+  rm -f "$SSH_AUTH_SOCK"
+  /opt/homebrew/bin/ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null
+fi
+
+# Local settings below this line
+# ------------------------------
